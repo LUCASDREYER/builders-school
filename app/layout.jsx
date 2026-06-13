@@ -1,4 +1,12 @@
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["400", "600", "700", "900"],
+});
+const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
   metadataBase: new URL("https://builders.com.br"),
@@ -15,7 +23,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${fraunces.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );

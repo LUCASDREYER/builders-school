@@ -1,5 +1,16 @@
 import Header from "./components/Header";
 import Newsletter from "./components/Newsletter";
+import Fx from "./components/Fx";
+
+const MARQUEE = [
+  "Multilíngue",
+  "Zero Waste School",
+  "STEAM",
+  "Educação socioemocional",
+  "PBL",
+  "Afeto e propósito",
+  "Certificações internacionais",
+];
 
 const PILLARS = [
   {
@@ -65,16 +76,23 @@ export default function Home() {
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
+      <Fx />
       <Header />
 
       <main id="conteudo">
         {/* Hero */}
         <section className="hero" id="sobre">
-          <div className="container">
+          <div className="blob blob-1" aria-hidden="true" />
+          <div className="blob blob-2" aria-hidden="true" />
+          <div className="blob blob-3" aria-hidden="true" />
+          <div className="container hero-inner">
             <h1>
-              Educação multilíngue com <em>afeto</em> e <em>propósito</em>.
+              <span className="line"><span>Educação</span></span>{" "}
+              <span className="line"><span>multilíngue</span></span>{" "}
+              <span className="line"><span>com <em>afeto</em></span></span>{" "}
+              <span className="line"><span>e <em>propósito</em>.</span></span>
             </h1>
-            <p>
+            <p className="hero-sub">
               Formando seres humanos completos, capazes de aprender, ensinar e
               conviver.
             </p>
@@ -92,18 +110,49 @@ export default function Home() {
               </a>
             </div>
           </div>
+          <div className="marquee" aria-hidden="true">
+            <div className="marquee-track">
+              {[...MARQUEE, ...MARQUEE].map((w, i) => (
+                <span key={i}>
+                  {w} <i>✦</i>
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Stats */}
+        <section className="stats" aria-label="Builders em números">
+          <div className="container stats-grid">
+            <div data-reveal>
+              <strong><span data-count="3">0</span></strong>
+              <span>idiomas no currículo</span>
+            </div>
+            <div data-reveal>
+              <strong><span data-count="4">0</span></strong>
+              <span>níveis de ensino</span>
+            </div>
+            <div data-reveal>
+              <strong><span data-count="5">0</span></strong>
+              <span>pilares da metodologia</span>
+            </div>
+            <div data-reveal>
+              <strong><span data-count="4.5">0</span>★</strong>
+              <span>avaliação no Google</span>
+            </div>
+          </div>
         </section>
 
         {/* Metodologia */}
         <section className="section" id="metodologia">
           <div className="container">
-            <header className="section-head">
+            <header className="section-head" data-reveal>
               <h2>Nossa metodologia</h2>
               <p>Um jeito de ensinar que prepara para a vida, além das provas.</p>
             </header>
             <div className="pillars">
               {PILLARS.map((p) => (
-                <article className="card pillar" key={p.title}>
+                <article className="card pillar" data-reveal key={p.title}>
                   <span className="pillar-icon" aria-hidden="true">
                     {p.icon}
                   </span>
@@ -118,18 +167,18 @@ export default function Home() {
         {/* Níveis de Ensino */}
         <section className="section section-alt" id="ensino">
           <div className="container">
-            <header className="section-head">
+            <header className="section-head" data-reveal>
               <h2>Níveis de Ensino</h2>
               <p>Uma jornada completa, do início da vida escolar até o Ensino Médio</p>
             </header>
-            <p className="section-intro">
+            <p className="section-intro" data-reveal>
               Cada fase da vida tem seu ritmo e suas necessidades. Na Builders,
               cada etapa é cuidadosamente planejada para equilibrar
               aprendizagem, bem-estar e desenvolvimento integral.
             </p>
             <div className="levels">
               {LEVELS.map((level, i) => (
-                <a className="card level" href="#admissoes" key={level}>
+                <a className="card level" data-reveal href="#admissoes" key={level}>
                   <span className="level-num" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -144,7 +193,7 @@ export default function Home() {
         {/* Feedback */}
         <section className="section" id="feedback">
           <div className="container">
-            <header className="section-head">
+            <header className="section-head" data-reveal>
               <h2>Feedback</h2>
               <p>O que as famílias dizem sobre a Builders School</p>
               <p className="rating">
@@ -154,7 +203,7 @@ export default function Home() {
             </header>
             <div className="testimonials">
               {TESTIMONIALS.map((t) => (
-                <figure className="card testimonial" key={t.name}>
+                <figure className="card testimonial" data-reveal key={t.name}>
                   <blockquote>
                     <p>“{t.text}”</p>
                   </blockquote>
@@ -171,11 +220,11 @@ export default function Home() {
         {/* Vida na Builders */}
         <section className="section section-alt" id="vida">
           <div className="container">
-            <header className="section-head">
+            <header className="section-head" data-reveal>
               <h2>Vida na Builders</h2>
               <p>Aqui, aprender é viver.</p>
             </header>
-            <p className="section-intro">
+            <p className="section-intro" data-reveal>
               O aprendizado acontece em todos os ambientes da Builders. Nossos
               espaços inspiram e convidam para uma rotina agradável, servindo
               de instrumento para projetos pedagógicos, eventos significativos
@@ -187,22 +236,22 @@ export default function Home() {
         {/* Blog */}
         <section className="section" id="blog">
           <div className="container">
-            <header className="section-head">
+            <header className="section-head" data-reveal>
               <h2>Blog Pedagógico</h2>
               <p>Conteúdo para quem acredita na educação</p>
             </header>
-            <p className="section-intro">
+            <p className="section-intro" data-reveal>
               Conteúdo para quem acredita ou quer descobrir o poder da educação
               feita com amor e para uma vida sustentável. Educar o outro
               pressupõe auto educar-se. Reflexões, artigos e notícias sobre o
               que pensamos e como educamos.
             </p>
             <div className="posts">
-              <article className="card post">
+              <article className="card post" data-reveal>
                 <h3>Forming Readers and Writers: How and Why</h3>
                 <p>By Litza Amorim — Curriculum Coordinator</p>
               </article>
-              <article className="card post">
+              <article className="card post" data-reveal>
                 <h3>Play: The most powerful way…</h3>
                 <p>Blog Pedagógico</p>
               </article>
